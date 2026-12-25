@@ -1,0 +1,47 @@
+{
+  "enabled": true,
+  "ui_language": "auto",
+  "trigger_on_unfocus": true,
+  "trigger_on_add": true,
+  "conservative_mode": true,
+  "auto_play_on_unfocus": false,
+  "auto_play_on_manual": true,
+  "furigana_mode": "kanji",
+  "manual_shortcut": "Ctrl+Shift+G",
+  "timeout_seconds": 12,
+  "default_engine": "edge",
+  "engines": {
+    "edge": {
+      "voice": "ja-JP-NanamiNeural",
+      "rate": "+0%",
+      "pitch": "+0Hz"
+    },
+    "voicevox": {
+      "base_url": "http://127.0.0.1:50021",
+      "speaker_id": 1,
+      "speed_scale": 1.0,
+      "pitch_scale": 0.0
+    },
+    "google": {
+      "lang": "ja"
+    },
+    "custom_http": {
+      "method": "GET",
+      "url": "http://127.0.0.1:9880/tts?text={text}&text_lang={lang}",
+      "lang": "ja",
+      "body_template": "{\n  \"text\": \"{text}\",\n  \"text_lang\": \"{lang}\"\n}",
+      "headers_json": "{}",
+      "response_format": "auto"
+    }
+  },
+  "rules": [
+    {
+      "enabled": true,
+      "note_type": "Hitsuji-JP-Sentence",
+      "source_field": "Expression",
+      "target_field": "Audio",
+      "engine": "",
+      "voice": ""
+    }
+  ]
+}
