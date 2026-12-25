@@ -1,4 +1,4 @@
-# Hitsuji Auto Audio
+# <h1 align="center">Hitsuji Auto Audio</h1>
 
 <p align="center">
   <a href="https://ankiweb.net/shared/info/712284107"><img src="https://img.shields.io/badge/AnkiWeb-712284107-2e6ce6?labelColor=0b3d91&style=for-the-badge&logo=anki&logoColor=white" alt="AnkiWeb 712284107" /></a>
