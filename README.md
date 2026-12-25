@@ -1,10 +1,16 @@
-# Hitsuji Auto Audio
+# Hitsuji
 
 <p align="center">
-  <a href="https://ankiweb.net/shared/info/712284107"><img src="https://img.shields.io/badge/AnkiWeb-712284107-2e6ce6?labelColor=0b3d91&style=for-the-badge&logo=anki&logoColor=white" alt="AnkiWeb 712284107" /></a>
-  <a href="https://github.com/UenoSheep/hitsuji-auto-audio/releases/latest"><img src="https://img.shields.io/github/v/release/UenoSheep/hitsuji-auto-audio?style=for-the-badge&color=2ea44f&label=Release" alt="Latest Release" /></a>
   <img src="https://img.shields.io/badge/Anki-23.10%2B-4a90e2?style=for-the-badge" alt="Anki 23.10+" />
-  <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-f59e0b?style=for-the-badge" alt="MIT License" /></a>
+  <a href="./LICENSE"><img src="https://img.shields.io/badge/License-GPLv3-2e6ce6?style=for-the-badge" alt="GPLv3 License" /></a>
+  <a href="https://github.com/donkuri/lapis"><img src="https://img.shields.io/badge/Based%20on-donkuri%2Flapis-6f42c1?style=for-the-badge" alt="Based on Lapis" /></a>
+  <a href="https://ankiweb.net/shared/info/712284107"><img src="https://img.shields.io/badge/Auto%20Audio-712284107-2ea44f?style=for-the-badge&logo=anki&logoColor=white" alt="Hitsuji Auto Audio 712284107" /></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/UenoSheep/hitsuji/releases/download/v2.0.0/Hitsuji-JP-EN.apkg"><img src="https://img.shields.io/badge/%E2%AC%87%20DOWNLOAD-Hitsuji--JP--EN.apkg-2ea44f?style=for-the-badge" alt="Download Hitsuji-JP-EN v2.0.0" /></a>
+  &nbsp;
+  <a href="https://github.com/UenoSheep/hitsuji/releases/download/v1.1.0/Hitsuji-JP-Sentence.apkg"><img src="https://img.shields.io/badge/%E2%AC%87%20DOWNLOAD-Hitsuji--JP--Sentence.apkg-0969da?style=for-the-badge" alt="Download Hitsuji-JP-Sentence" /></a>
 </p>
 
 <p align="center">
@@ -13,203 +19,186 @@
 
 ## Overview
 
-Automatically add natural speech to your Anki cards so you can hear the Japanese, English, or other sentences you are studying.
+**Hitsuji** (Japanese for *sheep*) is a customized [Anki](https://apps.ankiweb.net/) note type suite built on [donkuri/lapis](https://github.com/donkuri/lapis), organized into **3 standalone note types** for vocabulary mining and everyday sentence practice:
 
-When mining with Yomitan, individual words usually come with dictionary audio, while example sentences stay silent—and sentence cards you type yourself have no audio at all. **Hitsuji Auto Audio** handles that quietly in the background: write a sentence, move to the next field, and natural speech is saved right into your card.
-
-It ships with one-click presets for the [Hitsuji](https://github.com/UenoSheep/hitsuji) note types and works with any other Anki template too.
+| Note Type | Package | Best For | Guide |
+| :--- | :--- | :--- | :--- |
+| **`Hitsuji-JP`** | [`Hitsuji-JP-EN.apkg`](https://github.com/UenoSheep/hitsuji/releases/download/v2.0.0/Hitsuji-JP-EN.apkg) | Japanese vocabulary mining (20 fields, single-field `Sentence`) | [Customization & Fields](docs/customization.en.md) |
+| **`Hitsuji-EN`** | [`Hitsuji-JP-EN.apkg`](https://github.com/UenoSheep/hitsuji/releases/download/v2.0.0/Hitsuji-JP-EN.apkg) | English vocabulary mining (12 fields, auto IPA extraction) | [Customization & Fields](docs/customization.en.md) |
+| **`Hitsuji-JP-Sentence`** | [`Hitsuji-JP-Sentence.apkg`](https://github.com/UenoSheep/hitsuji/releases/download/v1.1.0/Hitsuji-JP-Sentence.apkg) | Japanese sentences, collocations & spoken expressions (10 fields, AI-note friendly) | [Sentence Guide & AI Prompt](docs/sentence-guide.en.md) |
 
 > [!NOTE]
-> All generated audio files are saved directly into your Anki media folder. You only need internet access (or a local engine) **when generating audio**; desktop and mobile review (AnkiDroid / AnkiMobile) works completely offline.
+> This is a third-party derivative of [donkuri/lapis](https://github.com/donkuri/lapis). Please open any bugs or feature requests in [this repository's Issues](https://github.com/UenoSheep/hitsuji/issues) rather than reporting them to the original Lapis repo.
 
 ## Table of Contents
 
 - [Overview](#overview)
+- [Preview](#preview)
 - [Features](#features)
-- [Installation](#installation)
-- [Configuration and Rules](#configuration-and-rules)
-- [Local VOICEVOX](#local-voicevox)
-- [Custom HTTP and Character Voices](#custom-http-and-character-voices)
+- [Installation and Setup](#installation-and-setup)
+- [Companion Add-on Hitsuji Auto Audio](#companion-add-on-hitsuji-auto-audio)
+- [Updating and Migration](#updating-and-migration)
 - [FAQ](#faq)
-- [Development and Packaging](#development-and-packaging)
-- [Feedback and Related](#feedback-and-related)
+- [Repository Structure and Credits](#repository-structure-and-credits)
 - [License](#license)
+
+## Preview
+
+### Vocabulary Suite (`Hitsuji-JP` & `Hitsuji-EN`)
+
+| Hitsuji-JP (Japanese) | Hitsuji-EN (English) |
+| :---: | :---: |
+| **Front**<br><img src="assets/jp-front.png" alt="Hitsuji-JP Front" /> | **Front**<br><img src="assets/en-front.png" alt="Hitsuji-EN Front" /> |
+| **Back**<br><img src="assets/jp-back.jpg" alt="Hitsuji-JP Back" /> | **Back**<br><img src="assets/en-back.jpg" alt="Hitsuji-EN Back" /> |
+
+### Sentence & Expression Template (`Hitsuji-JP-Sentence`)
+
+| Hitsuji-JP-Sentence |
+| :---: |
+| **Front**<br><img src="assets/sentence-front.png" alt="Hitsuji-JP-Sentence Front" /> |
+| **Back**<br><img src="assets/sentence-back.png" alt="Hitsuji-JP-Sentence Back" /> |
 
 ## Features
 
-- **Generates audio as you type**: Leaving the source field triggers background audio synthesis, and clicking Add fills in any missing audio before saving. Older cards can be batch-generated from the Browser with a progress bar and cancel button.
-- **Keeps existing dictionary audio**: Conservative mode is enabled by default, skipping any field that already contains `[sound:...]` (such as Yomitan audio). Click the toolbar speaker icon (`Ctrl+Shift+G`) anytime to regenerate and preview.
-- **Clean Japanese furigana handling**: Strips HTML tags, cloze markers, and `<ruby>` / `漢字[かな]` brackets (`意識[いしき] 飛[と]んでた` → `意識飛んでた`) for smoother prosody. Switch to reading the explicit kana whenever needed.
-- **Fits any note type**: Map any `Source Field → Target Audio Field`, and chain fallbacks with `|` (for example, `SentenceFurigana | Sentence`). English cards can be pinned to an Edge English voice so a Japanese VOICEVOX default never reads English cards.
-- **Bilingual UI (Chinese / English)**: Follows Anki's interface language automatically, with an instant switcher at the bottom left of the Settings dialog.
+### Vocabulary Suite (`Hitsuji-JP` & `Hitsuji-EN`)
 
-### Built-in Engine Comparison
+- **Isolated JP & EN note types**: Separate note type IDs, CSS selectors (`#hitsuji`), and JS globals let them coexist peacefully with original `Lapis`.
+- **Sentence blur & NSFW protection**: Choose `"on"` (default), `"nsfw"`, or `"off"`. Hover to peek or click to lock on desktop; tap to toggle on mobile. Images on `NSFW`-tagged cards are heavily blurred too.
+- **Auto-paginated custom notes**: Personal notes added at the end of `Glossary` automatically split into their own page, navigable with `< >` or `←` / `→`. Put `---` on its own line to split further.
+- **Reading, pitch accent & auto IPA**: `Hitsuji-EN` automatically extracts IPA from OALD 10 / LDOCE5++ when the `IPA` field is empty. `Hitsuji-JP` pulls clean kana from `ExpressionFurigana`, renders 5-color pitch accents, and toggles sentence furigana (`hover` / `always` / `off`).
+- **Dual audio pill buttons (`词` / `句` · `Word` / `Sent`)**: `ExpressionAudio` and `SentenceAudio` render side by side as color-coded compact pills when both exist; empty slots hide cleanly.
+- **Streamlined single-field `Sentence` (v2.0.0)**: Drops legacy 3-part Yomichan cloze fields (`ClozePrefix` / `ClozeBody` / `ClozeSuffix`) and obsolete switches, while keeping hidden `Frequency` / `FreqSort` fields for browser sorting.
 
-| Engine | Languages | Mode | API Key | Best For |
-| :--- | :--- | :---: | :---: | :--- |
-| **Edge TTS** (default) | Dozens of languages (JP/EN/ZH/KO/EU...) | Online | No | Zero-config daily use |
-| **VOICEVOX** | Japanese only | Local offline | No | Expressive offline Japanese character voices |
-| **Google TTS** | Multiple languages | Online | No | Simple fallback (auto-chunks long sentences) |
-| **Custom HTTP** | Depends on server | Local / Online | Optional | GPT-SoVITS voice models, OpenAI-compatible APIs |
+### Sentence & Expression Template (`Hitsuji-JP-Sentence`)
 
-## Installation
+- **Minimal 10-field design**: `Meaning`, `Context`, `Hint`, `Expression`, `Note`, `Example`, `Audio`, `Picture`, `Mode`, `Source`—fast for manual or AI-assisted cards.
+- **Dual-mode single card**: Default Meaning → JP (output practice); set `Mode` to `jp` or `1` to flip to JP → Meaning (recognition).
+- **AI paste cleanup & auto pagination**: Leave `Expression` blank to get a compact layout when pasting straight into `Note`; strips ChatGPT/Gemini background and muted text styles, renders `漢字[かな]` as ruby furigana, and auto-paginates on `### 1. ...` headings or `---`.
+- **Collapsible hint & lightbox**: Front `Hint` collapses into a toggle button by default; `Picture` appears on both sides with click-to-zoom lightbox and `NSFW` blur.
+
+## Installation and Setup
 
 > [!IMPORTANT]
-> Compatible with **Anki 23.10+ ~ 26.x** (Qt6, Windows / macOS / Linux). Uses only the Python standard library—no extra dependencies to install.
+> Recommended for **Anki 23.10+** on desktop. You can safely delete the imported demo decks afterwards—the note types stay installed.
 
-1. **From AnkiWeb (Recommended)**
-   Open Anki → **`Tools → Add-ons → Get Add-ons...`**, enter code **`712284107`**, and restart Anki.
-   Add-on page: [ankiweb.net/shared/info/712284107](https://ankiweb.net/shared/info/712284107)
+1. Download the `.apkg` package(s) from the buttons above or [Releases](https://github.com/UenoSheep/hitsuji/releases).
+2. Double-click the file (or open `File → Import` in Anki).
+3. Configure Yomitan with the field mappings below and start mining.
 
-2. **From `.ankiaddon` Package**
-   Download `hitsuji-auto-audio-v1.0.0.ankiaddon` from [Releases](https://github.com/UenoSheep/hitsuji-auto-audio/releases/latest) and double-click it (or `Tools → Add-ons → Install from file...`), then restart Anki.
+### Yomitan Field Mapping
 
-<details>
-<summary>Windows local development install script</summary>
+#### Japanese Mining (`Hitsuji-JP`)
 
-```powershell
-powershell -ExecutionPolicy Bypass -File scripts/install_local.ps1
-```
+| Field | Yomitan Value | Notes |
+| :--- | :--- | :--- |
+| `Expression` | `{expression}` | Target word (required) |
+| `ExpressionFurigana` | `{furigana}` or `{furigana-plain}` | Furigana-annotated word; clean reading is auto-extracted |
+| `ExpressionReading` | `{reading}` | Plain kana reading (optional; falls back to `ExpressionFurigana`) |
+| `ExpressionAudio` | `{audio}` | Word audio |
+| `Sentence` | `{cloze-prefix}<b>{cloze-body}</b>{cloze-suffix}` | Full sentence; `<b>` words are highlighted automatically |
+| `PitchPosition` | `{pitch-accent-positions}` | Pitch accent number or Yomitan pitch HTML |
+| `Glossary` | `{glossary}` | Dictionary definitions & custom notes |
 
-Copies `addon/` into `%APPDATA%\Anki2\addons21\hitsuji_auto_audio` while preserving your existing `meta.json`. Restart Anki to apply.
+#### English Mining (`Hitsuji-EN`)
 
-</details>
+| Field | Yomitan Value | Notes |
+| :--- | :--- | :--- |
+| `Expression` | `{expression}` | Target English word / phrase (required) |
+| `IPA` | *(leave empty)* or `{pitch-accents}` | Auto-extracted from OALD / LDOCE if empty |
+| `ExpressionAudio` | `{audio}` | Word audio |
+| `Sentence` | `{cloze-prefix}<b>{cloze-body}</b>{cloze-suffix}` | Full sentence; `<b>` words are highlighted automatically |
+| `Glossary` | `{glossary}` | Dictionary definitions & custom notes |
 
-## Configuration and Rules
+> [!TIP]
+> See [Customization & Field Reference Guide](docs/customization.en.md) for all fields and CSS tweaks, or [Sentence Guide & AI Prompt](docs/sentence-guide.en.md) for `Hitsuji-JP-Sentence`.
 
-Open **`Tools → Hitsuji Auto Audio Settings...`** (or click **Config** in the Add-ons dialog):
+## Companion Add-on Hitsuji Auto Audio
 
-| Tab | Purpose |
-| :--- | :--- |
-| **Rules** | Add, edit, or delete note-type mappings; leave Engine/Voice blank to inherit global defaults |
-| **Engines & Voice** | Pick your default engine, tweak speed/pitch, fetch voices, and preview with **Test & Play** |
-| **Behavior** | Toggle triggers, conservative mode, auto-play options, furigana mode, shortcut, and timeout |
+Whenever sentences or manually added cards are missing audio, pair these templates with **Hitsuji Auto Audio** (free **Edge TTS**, offline Japanese **VOICEVOX**, Google TTS fallback, and custom HTTP / GPT-SoVITS):
 
-### Recommended Rules (Hitsuji v2.0.0 — Modern Single-Field `Sentence`)
+- **Install from AnkiWeb**: `Tools → Add-ons → Get Add-ons...`, enter code **`712284107`** ([AnkiWeb page](https://ankiweb.net/shared/info/712284107))
+- **Source & docs on GitHub**: [UenoSheep/hitsuji-auto-audio](https://github.com/UenoSheep/hitsuji-auto-audio)
 
-Click **Quick Presets** on the **Rules** tab to add these in one click (existing rules are automatically skipped):
-
-![Quick Presets menu](assets/settings-rules-presets.png)
+Open **`Tools → Hitsuji Auto Audio Settings... → Rules`** and click **Quick Presets** to add all 5 recommended rules in one click:
 
 | Note Type | Source Field | Target Audio Field | Engine / Voice |
 | :--- | :--- | :--- | :--- |
-| `Hitsuji-JP-Sentence` | `Expression` | `Audio` | *(default)* |
-| `Hitsuji-JP` | `Expression` | `ExpressionAudio` | *(default)* |
-| `Hitsuji-JP` | `SentenceFurigana \| Sentence` | `SentenceAudio` | *(default)* |
-| `Hitsuji-EN` | `Expression` | `ExpressionAudio` | `edge` / `en-US-AriaNeural` |
-| `Hitsuji-EN` | `Sentence` | `SentenceAudio` | `edge` / `en-US-AriaNeural` |
+| **`Hitsuji-JP-Sentence`** | `Expression` | `Audio` | *(default)* |
+| **`Hitsuji-JP`** | `Expression` | `ExpressionAudio` | *(default)* |
+| **`Hitsuji-JP`** | `SentenceFurigana \| Sentence` | `SentenceAudio` | *(default)* |
+| **`Hitsuji-EN`** | `Expression` | `ExpressionAudio` | `edge` / `en-US-AriaNeural` |
+| **`Hitsuji-EN`** | `Sentence` | `SentenceAudio` | `edge` / `en-US-AriaNeural` |
+
+Conservative mode is on by default so existing Yomitan `[sound:...]` audio is never overwritten, and `Hitsuji-EN` is pinned to Edge English so a Japanese VOICEVOX default never reads English cards.
+
+## Updating and Migration
+
+> [!IMPORTANT]
+> **v2.0.0 Breaking Change**: `Hitsuji-JP` and `Hitsuji-EN` remove the legacy 3-part Yomichan cloze fields (`ClozePrefix` / `ClozeBody` / `ClozeSuffix`) and obsolete switches (`IsWordAndSentenceCard` / `IsClickCard`), and use **new isolated Note Type IDs**.
+> - **Existing v1 users**: Rename your old note types (e.g. `Hitsuji-JP-Legacy` / `Hitsuji-EN-Legacy`) before importing `v2.0.0` so both versions coexist safely without affecting old cards.
+> - **Legacy 3-part cloze users**: See [`v1.0.1-legacy`](https://github.com/UenoSheep/hitsuji/releases/tag/v1.0.1-legacy) on Releases (frozen archive, no further feature updates).
 
 > [!TIP]
-> Modern single-field `Sentence` templates (e.g. `Hitsuji` v2.0.0 with Yomitan) are recommended. `SentenceFurigana | Sentence` reads `SentenceFurigana` first and falls back to `Sentence` when empty.
-
-## Local VOICEVOX
-
-If you study Japanese, **Hitsuji Auto Audio** connects directly to [**VOICEVOX**](https://voicevox.hiroshiba.jp/), a free Japanese TTS engine with expressive character voice banks (such as ずんだもん, 四国めたん, 春日部つむぎ, 九州そら, and 青山龍星).
-
-VOICEVOX runs entirely on your computer: no account, no API key, and no internet round-trips. It exposes a small local HTTP server (default `http://127.0.0.1:50021`) that this add-on talks to directly.
-
-### Setup
-
-1. Download and launch **VOICEVOX** from [voicevox.hiroshiba.jp](https://voicevox.hiroshiba.jp/). Close the first-run intro page and keep VOICEVOX minimized in the background. *(Optional: enable GPU mode in VOICEVOX settings if you have an NVIDIA GPU.)*
-2. In Anki, open **`Tools → Hitsuji Auto Audio Settings... → Engines & Voice`**, and switch **Default Engine** to **`VOICEVOX (Local)`** (keep Base URL at `http://127.0.0.1:50021`).
-3. Click **`Fetch Speakers`** to load available voices and styles, pick one, and adjust **Speed Scale** / **Pitch Scale** if needed.
-4. Click **`Test & Play`** to preview, then click **`Save`**.
-
-![VOICEVOX engine settings](assets/settings-voicevox.png)
-
-> [!TIP]
-> **VOICEVOX only supports Japanese.** Use Edge TTS or Google TTS for other languages. With Quick Presets, `Hitsuji-EN` is automatically pinned to Edge English so VOICEVOX won't read English cards.
-
-## Custom HTTP and Character Voices
-
-To connect a local character voice server (such as **GPT-SoVITS v2**) or a third-party speech API, switch to **`Custom HTTP / GPT-SoVITS`**, select a preset, and click **`Apply Preset`**. Audio formats (`wav`, `mp3`, `ogg`, `flac`) are auto-detected from response headers/magic bytes.
-
-![Custom HTTP / GPT-SoVITS settings](assets/settings-custom-http.png)
-
-<details>
-<summary>Show preset URLs and JSON templates</summary>
-
-#### 1. GPT-SoVITS v2 (GET)
-When `api_v2.py` already has a default reference audio configured:
-- URL: `http://127.0.0.1:9880/tts?text={text}&text_lang={lang}`
-
-#### 2. GPT-SoVITS v2 (POST JSON)
-Specify reference audio and prompt text per request (use forward slashes `/` on Windows):
-- URL: `http://127.0.0.1:9880/tts`
-- Body:
-```json
-{
-  "text": "{text}",
-  "text_lang": "{lang}",
-  "ref_audio_path": "D:/voices/ref.wav",
-  "prompt_lang": "ja",
-  "prompt_text": "Transcript of the reference audio"
-}
-```
-
-#### 3. OpenAI-compatible `/v1/audio/speech`
-- URL: `https://api.openai.com/v1/audio/speech` (or your compatible endpoint)
-- Headers: `{"Authorization": "Bearer YOUR_API_KEY"}`
-- Body:
-```json
-{
-  "model": "gpt-4o-mini-tts",
-  "voice": "alloy",
-  "input": "{text}",
-  "response_format": "mp3"
-}
-```
-
-</details>
+> For future updates within the same major version, enable **"Update note types"** in Anki's import dialog. Back up any custom CSS variables at the top of `Styling` (`:root { ... }`) first, as updating resets them to defaults.
 
 ## FAQ
 
 <details>
-<summary>Will it overwrite existing Yomitan audio?</summary>
+<summary>Can I delete the demo deck after importing?</summary>
 
-No. **Conservative mode** is enabled by default, so unfocus generation, Add Card fallback, and batch generation skip any field that already contains `[sound:...]`. Audio is only overwritten when you click the toolbar speaker icon (`Ctrl+Shift+G`) or explicitly check **Overwrite existing audio** in the batch dialog.
-
-</details>
-
-<details>
-<summary>Does mobile review require internet or VOICEVOX running?</summary>
-
-No. Generated audio is stored inside Anki's media folder and syncs like any other card audio, so playback on AnkiDroid and AnkiMobile is completely offline.
+Yes. The demo cards are only there to preview the layout; deleting them leaves the note types intact.
 
 </details>
 
 <details>
-<summary>What if a rare Japanese kanji gets mispronounced?</summary>
+<summary>Does this conflict with the original Lapis template?</summary>
 
-Open **`Tools → Hitsuji Auto Audio Settings... → Behavior`** and switch **Furigana Handling** from the default kanji mode to **Reading**, which prefers explicit `[kana]` / `<rt>` readings. Then press `Ctrl+Shift+G` on that card to regenerate.
+No. `Hitsuji` uses separate note type IDs, CSS selectors (`#hitsuji`), and JS globals, so both coexist cleanly.
 
 </details>
 
 <details>
-<summary>Why didn't my custom note type generate audio automatically?</summary>
+<summary>What should I do with older 3-part Yomichan cards?</summary>
 
-Only `Hitsuji-JP-Sentence` is preconfigured by default. Add a rule on the **Rules** tab (or click **Quick Presets**), verify that the note type, source field, and target audio field match exactly, and click **Save**.
+The safest approach is to rename your old note type (e.g. `Hitsuji-JP-Legacy`) so existing cards stay untouched, and mine new cards into `Hitsuji-JP` v2.0.0. If you prefer migrating everything into v2.0.0, merge `ClozePrefix + <b>ClozeBody</b> + ClozeSuffix` into `Sentence` via a script before changing the note type.
 
 </details>
 
-## Development and Packaging
+<details>
+<summary>Why did my custom fonts or colors reset after an in-place update?</summary>
 
-Under the hood, the add-on uses only the Python standard library (zero third-party pip dependencies, with a pure-stdlib WebSocket client implementing `Sec-MS-GEC v2` and automatic 403 clock-skew adjustment).
+Anki replaces the `Styling` sheet when updating a note type in place. Save a copy of your `:root { ... }` block before importing updates, then paste it back.
 
-```powershell
-# Run unit tests
-python -m unittest discover -s tests -v
+</details>
 
-# Build .ankiaddon package for AnkiWeb / GitHub Releases
-python scripts/build_ankiaddon.py
+## Repository Structure and Credits
+
+<details>
+<summary>Show repository structure</summary>
+
+```text
+hitsuji/
+├── README.md                    # English README (default)
+├── README.zh-CN.md              # Simplified Chinese README
+├── LICENSE                      # GNU GPL-3.0 License
+├── .gitignore                   # Git ignore rules
+├── assets/                      # Preview screenshots
+├── docs/
+│   ├── customization.en.md      # English customization & field guide (JP / EN)
+│   ├── customization.md         # Chinese customization & field guide (JP / EN)
+│   ├── sentence-guide.en.md     # English guide & AI prompt (JP-Sentence)
+│   └── sentence-guide.md        # Chinese guide & AI prompt (JP-Sentence)
+└── src/
+    ├── hitsuji-jp/              # Japanese Hitsuji-JP source files
+    ├── hitsuji-en/              # English Hitsuji-EN source files
+    └── hitsuji-jp-sentence/     # Japanese Sentence Hitsuji-JP-Sentence source files
 ```
 
-## Feedback and Related
+</details>
 
-- Bug reports & ideas: [GitHub Issues](https://github.com/UenoSheep/hitsuji-auto-audio/issues)
-- AnkiWeb page: [Hitsuji Auto Audio (712284107)](https://ankiweb.net/shared/info/712284107)
-- Companion note types: [UenoSheep/hitsuji](https://github.com/UenoSheep/hitsuji) (`Hitsuji-JP` / `Hitsuji-EN` / `Hitsuji-JP-Sentence`)
+- Original note type: [donkuri/lapis](https://github.com/donkuri/lapis) — Thanks to Ruri, kuri, itokatsu, and all Lapis contributors for the foundation.
+- Companion TTS add-on: [UenoSheep/hitsuji-auto-audio](https://github.com/UenoSheep/hitsuji-auto-audio) (AnkiWeb: `712284107`).
 
 ## License
 
-Released under the [MIT License](./LICENSE).
+Licensed under the **GNU General Public License v3.0 (GPL-3.0)**, inherited from `donkuri/lapis`. See [LICENSE](LICENSE) for details.
